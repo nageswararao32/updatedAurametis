@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* 1. Force Dark Mode to use the 'class' strategy */
+@variant dark (&:where(.dark, .dark *));
+
+/* 2. Theme Configuration */
+@theme {
+  /* Fonts */
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Inter", sans-serif;
+
+  /* LINKING THE COLOR:
+     We point the utility 'ngt-blue' to the CSS variable '--ngt-blue'.
+     This makes 'bg-ngt-blue', 'text-ngt-blue', etc. work automatically.
+  */
+  --color-ngt-blue: var(--ngt-blue);
+
+  /* Static Colors */
+  --color-ngt-dark: #0F172A;
+  --color-ngt-light: #F8FAFC;
+  --color-ngt-accent: #F97316;
+}
+
+/* 3. Define the Variables (The Logic) */
+:root {
+  /* LIGHT MODE: Blue */
+  --ngt-blue: #2563EB;
+}
+
+.dark {
+  /* DARK MODE: Orange */
+  --ngt-blue: #F97316;
+}
+
+/* 4. Base Font Styles */
+@layer base {
+  body {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+  }
+}
+
+/* 5. Global Styles & Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
